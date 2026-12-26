@@ -21,7 +21,7 @@ GPGKEY_DNF += $(COREDIR)/ceph/RPM-GPG-KEY-CentOS-SIG-Storage 74129C0B173B071A377
 # and squid's libcephfs2/librados2 still provide exactly those sonames, so the
 # ganesha packages are untouched by the major bump -- a dnf solve of the squid set
 # on a reef node upgrades 28 ceph packages and leaves both ganesha rpms alone.
-GANESHA_VERSION:=-5.9-1.el9s
+GANESHA_VERSION:=-5.9-2.el9s
 ROOTFS_DNF_NOARCH_P1 += python3-rados$(CEPH_VERSION) python3-rbd$(CEPH_VERSION)
 # The daemons are named rather than taken through the `ceph` metapackage. From squid
 # on it also requires luarocks (for RGW Lua packages, unused here) and rocksdb, and
