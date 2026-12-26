@@ -3,7 +3,7 @@
 include ../../build.mk
 API_RPM := api.rpm
 PKG_NAME := cube-cos-api
-GITHUB_URL := https://github.com/bigstack-oss/cube-cos-api
+GITHUB_URL := https://github.com/Televistagroup/cube-cos-api
 GITHUB_DL_URL := $(GITHUB_DL_BASE)/bigstack-oss/cube-cos-api
 
 # RC: download the pinned prebuilt rpm; otherwise build from $(CUBE_COS_API_REF) (core/component-refs.mk)
@@ -25,7 +25,7 @@ RPMBUILD_RPMS := $(RPMBUILD_DIR)/RPMS
 $(GIT_DIR):
 	$(call RUN_CMD_TIMED, \
 		for i in {1..3} ; do \
-		rm -fr $@ && timeout 120 git clone --depth 1 -b $(CUBE_COS_API_REF) $(GITHUB_URL).git $@ && break ; \
+		rm -fr $@ && timeout 120 git clone --depth 1 --recurse-submodules --shallow-submodules -b $(CUBE_COS_API_REF) $(GITHUB_URL).git $@ && break ; \
 		done,\
 		"  CLONE   $(GITHUB_URL)@$(CUBE_COS_API_REF)")
 

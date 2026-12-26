@@ -7,7 +7,7 @@
 #
 # A release branch pins every _REF to a tag and every _RPM to that tag's asset.
 # Override per build with `make <NAME>_REF=<ref>` or `make RC=... <NAME>_RPM=... <NAME>_RPM_SHA256=...`.
-CUBE_COS_API_REF          ?= release_3.2.0
+CUBE_COS_API_REF          ?= televista/3.2.0-fqdn
 CUBE_COS_API_RPM          ?= v3.2.0-rc1/cube-cos-api-v3.1.0-1.fc35.575bb9b.x86_64.rpm
 CUBE_COS_API_RPM_SHA256   ?= 0a461d6dc21a5cf6510f1013556ad187ef4b0410894e1364e9e97a2843467f80
 
