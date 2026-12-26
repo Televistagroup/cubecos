@@ -110,8 +110,8 @@ terraform: $(TF_CORE_BIN) $(RANCHER_UPSTREAM_BIN) $(KEYCLOAK_UPSTREAM_BIN) $(TF_
 	$(call RUN_CMD_TIMED,make run-etcd,"  RUN     etcd@jail")
 	$(Q)mkdir -p tf-mirror/registry.terraform.io/rancher/rancher2/$(patsubst v%,%,$(RANCHER_PROV_VER))/linux_amd64 \
 		tf-mirror/registry.terraform.io/keycloak/keycloak/$(KEYCLOAK_PROV_SEMVER)/linux_amd64
-	$(Q)ln -sf $(CURDIR)/$(RANCHER_UPSTREAM_BIN) tf-mirror/registry.terraform.io/rancher/rancher2/$(patsubst v%,%,$(RANCHER_PROV_VER))/linux_amd64/terraform-provider-rancher2_$(RANCHER_PROV_VER)
-	$(Q)ln -sf $(CURDIR)/$(KEYCLOAK_UPSTREAM_BIN) tf-mirror/registry.terraform.io/keycloak/keycloak/$(KEYCLOAK_PROV_SEMVER)/linux_amd64/terraform-provider-keycloak_$(KEYCLOAK_PROV_VER)
+	$(Q)cp -f $(CURDIR)/$(RANCHER_UPSTREAM_BIN) tf-mirror/registry.terraform.io/rancher/rancher2/$(patsubst v%,%,$(RANCHER_PROV_VER))/linux_amd64/terraform-provider-rancher2_$(RANCHER_PROV_VER)
+	$(Q)cp -f $(CURDIR)/$(KEYCLOAK_UPSTREAM_BIN) tf-mirror/registry.terraform.io/keycloak/keycloak/$(KEYCLOAK_PROV_SEMVER)/linux_amd64/terraform-provider-keycloak_$(KEYCLOAK_PROV_VER)
 	$(Q)printf 'provider_installation {\n  filesystem_mirror {\n    path = "%s"\n    include = ["registry.terraform.io/*/*"]\n  }\n}\n' "$(CURDIR)/tf-mirror" > tf-mirror.tfrc
 	$(call RUN_CMD_TIMED,TF_CLI_CONFIG_FILE=$(CURDIR)/tf-mirror.tfrc $(TF_CORE_BIN) -chdir=$@ init,"  INIT    $@")
 	$(Q)cp -f $(RANCHER_UPSTREAM_BIN) \
